@@ -1,10 +1,9 @@
 import type { Metadata } from 'next'
-import { siteAddress } from '@/config/profile'
 import Link from 'next/link'
-import { Braces, CircuitBoard, CodeXml, Database, Download, FlaskConical, Github, Linkedin, Mail, Network, Users } from 'lucide-react'
+import { Braces, CircuitBoard, CodeXml, Database, Download, Github, Linkedin, Mail, Network, Users } from 'lucide-react'
 import { HeroGraphic } from '@/components/artwork'
 import { CopyEmail, Metric } from '@/components/interactive'
-import { profile, education, experience, impact, siteUrl } from '@/config/profile'
+import { profile, education, experience, impact, siteAddress, siteUrl } from '@/config/profile'
 import { expertise, stack } from '@/config/technologies'
 import { projectPreviews } from '@/content/projects'
 import { ProjectGrid } from '@/features/project-grid'
@@ -18,13 +17,16 @@ export default function Home() {
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(person).replace(/</g, '\\u003c')}}/>
     <section className="container hero" aria-labelledby="hero-title">
       <div className="hero-content">
-        <p className="eyebrow hero-role">{profile.name} · {profile.role}</p>
-        <h1 id="hero-title">FULL STACK<br/><span>ENGINEER.</span></h1>
+        <hgroup className="hero-identity">
+          <h1 id="hero-title">{profile.name}</h1>
+          <p>{profile.title}</p>
+        </hgroup>
+        <p className="hero-display" aria-hidden="true">FULL STACK<br/><span>ENGINEER.</span></p>
         <p className="hero-tagline">Product Engineering. System Architecture. Applied AI.</p>
         <p className="hero-description">I design systems, build products, and solve complex engineering problems across the entire software stack. With over 7 years of experience, I focus on building reliable, scalable, and maintainable software that delivers meaningful business impact.</p>
         <div className="actions">
-          <Link href="/#work" className="button primary">Explore My Work</Link>
-          {profile.resume && <a className="button secondary" href={profile.resume} download><Download size={17}/> Download résumé</a>}
+          <a className="button primary hero-resume" href={profile.resume}><Download size={18} aria-hidden="true"/> Download Resume</a>
+          <Link href="/#work" className="button secondary">Explore My Work</Link>
         </div>
         <div className="socials">
           <a href={profile.linkedin}><Linkedin size={17}/> LinkedIn</a>
@@ -55,11 +57,11 @@ export default function Home() {
       </div>
     </section>
 
-    <section className="container section">
-      <h2 className="section-title">Engineering expertise<span>.</span></h2>
-      <div className="expertise-grid">{expertise.map(([title, items], index) => {
+    <section className="container section editorial expertise">
+      <div><p className="eyebrow">Capabilities</p><h2 className="section-title">Engineering expertise<span>.</span></h2></div>
+      <div className="expertise-list">{expertise.map(([title, items], index) => {
         const Icon = icons[index]
-        return <article className="expertise-card" key={title}><Icon size={24}/><h3>{title}</h3><ul className="tags">{items.split(', ').map(item => <li key={item}>{item}</li>)}</ul></article>
+        return <article className="expertise-row" key={title}><h3><Icon size={19} aria-hidden="true"/>{title}</h3><ul className="tags">{items.split(', ').map(item => <li key={item}>{item}</li>)}</ul></article>
       })}</div>
     </section>
 
@@ -76,11 +78,6 @@ export default function Home() {
       <dl className="stack">{stack.map(([label, items]) => <div key={label}><dt>{label}</dt><dd>{items}</dd></div>)}</dl>
     </section>
 
-    <section className="container section"><div className="lab-banner">
-      <div><p className="eyebrow"><FlaskConical size={16}/> Interactive demos</p><h2>Engineering Lab</h2><p>Explore rate limiting and idempotency with configurable request simulations.</p></div>
-      <Link className="button secondary" href="/lab">Explore the lab</Link>
-    </div></section>
-
     <section id="contact" className="container section contact">
       <p className="eyebrow"><span className="status-dot"/> {profile.availability}</p>
       <h2>LET’S BUILD<br/><span>SOMETHING MEANINGFUL.</span></h2>
@@ -90,7 +87,7 @@ export default function Home() {
         <CopyEmail email={profile.email}/>
         <a className="button secondary" href={profile.linkedin}><Linkedin size={16}/> LinkedIn</a>
         <a className="button secondary" href={profile.github}><Github size={16}/> GitHub</a>
-        {profile.resume && <a className="button secondary" href={profile.resume} download><Download size={16}/> Download résumé</a>}
+        <a className="button secondary" href={profile.resume}><Download size={16} aria-hidden="true"/> Download Resume</a>
       </div>
     </section>
   </main>

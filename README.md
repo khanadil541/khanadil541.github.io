@@ -25,7 +25,6 @@ Open http://localhost:3000. The project uses Geist fonts bundled with the applic
 ## Environment variables
 
 - `SITE_URL` is the full public site URL used for metadata and the build’s base path. Include the repository subdirectory when applicable.
-- `RESUME_PATH` enables downloads. Put an approved PDF at `public/resume/adil-khan.pdf` and set the value to `/resume/adil-khan.pdf`. Omit the variable while the PDF is unavailable.
 
 Rebuild after changing environment values or content.
 
@@ -45,7 +44,7 @@ python3 -m http.server 4173 --directory out
 2. Commit and push the project to `main`. [The Pages workflow](.github/workflows/pages.yml) uses Node.js 24, builds the static site into `out/`, and deploys that artifact to the `github-pages` environment.
 3. Open the workflow run under **Actions** to find the deployed URL. Each subsequent push to `main` triggers another deployment.
 
-GitHub supplies `SITE_URL` during deployment. This supports both an account site such as `https://khanadil541.github.io/` and a project site under a repository subdirectory. To enable résumé downloads on Pages, add the PDF and set the optional `RESUME_PATH` repository variable under **Settings → Secrets and variables → Actions → Variables**.
+GitHub supplies `SITE_URL` during deployment. This supports both an account site such as `https://khanadil541.github.io/` and a project site under a repository subdirectory. The résumé download URL is configured in `src/config/profile.ts`.
 
 The preview command above serves a root export at http://localhost:4173. To preview a subdirectory export, mount `out/` at the same URL prefix used at build time.
 

@@ -8,7 +8,7 @@ import { useEffect, useState } from 'react'
 import { currentLink, homeSections, navigationLinks } from '@/config/navigation'
 
 export function Navigation({ initials, availability, resume, hasArticles }: {
-  initials: string; availability: string; resume?: string; hasArticles: boolean
+  initials: string; availability: string; resume: string; hasArticles: boolean
 }) {
   const path = usePathname()
   const [openFor, setOpenFor] = useState<string>()
@@ -54,7 +54,7 @@ export function Navigation({ initials, availability, resume, hasArticles }: {
         {navigationLinks(hasArticles).map(([route, hash, label]) =>
           <Link key={label} href={route + hash} aria-current={currentLink(path, section, route, hash)} onClick={() => setOpenFor(undefined)}>{label}</Link>
         )}
-        {resume && <a href={resume} download>Résumé <Download size={14}/></a>}
+        <a href={resume}>Download Resume <Download size={14} aria-hidden="true"/></a>
       </nav>
       <div className="nav-tools">
         <span className="nav-availability" title={availability}><span className="status-dot"/><span className="availability-text" aria-hidden="true">Available</span><span className="sr-only">{availability}</span></span>

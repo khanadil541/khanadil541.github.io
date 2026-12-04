@@ -10,9 +10,9 @@ test('showcase links retain unrelated query parameters and the work anchor', () 
   assert.equal(projectUrl(share.href).href, 'https://example.test/?ref=home#work')
 })
 
-test('eight project previews use their documented preview data', () => {
+test('all nine project previews use their documented preview data', () => {
   const published = projectPreviews.filter(project => project.preview)
-  assert.equal(published.length, 8)
+  assert.equal(published.length, 9)
   assert.equal(published.find(project => project.slug === 'customer-profile-pipeline')?.preview?.kind, 'chart')
   for (const project of published) {
     assert.ok(project.highlights.some(section => section.title === 'Business problem'))

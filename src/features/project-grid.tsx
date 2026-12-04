@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useSyncExternalStore } from 'react'
+import { PanelTopOpen } from 'lucide-react'
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'framer-motion'
 import { ProjectShowcaseModal } from './showcase/modal'
 import { closeShowcase, openShowcase, projectFromSearch, subscribeToShowcase } from './showcase/url'
@@ -9,7 +10,7 @@ const getSelected = () => projectFromSearch(window.location.search)
 const getServerSelected = () => ''
 import type { ProjectPreview } from '@/content/projects'
 import { filters, filterProjects, type Filter } from './project-filters'
-import { ProjectArtwork } from '@/components/artwork'
+import { ProjectArtwork } from '@/components/project-artwork'
 
 export function ProjectGrid({ projects }: { projects: ProjectPreview[] }) {
   const [active, setActive] = useState<Filter>('All')
@@ -30,11 +31,10 @@ export function ProjectGrid({ projects }: { projects: ProjectPreview[] }) {
           <p className="eyebrow">{project.category}</p>
           <h3>{project.name}</h3>
           <p>{project.summary}</p>
-          <p>{project.contribution}</p>
           {project.impact && <p className="project-impact">{project.impact}</p>}
-          <ul className="tags">{project.technologies.slice(0, 5).map(tag => <li key={tag}>{tag}</li>)}</ul>
+          <ul className="tags">{project.technologies.slice(0, 4).map(tag => <li key={tag}>{tag}</li>)}</ul>
           <button className="text-link showcase-trigger" type="button" data-project-trigger={project.slug} aria-haspopup="dialog" aria-label={'Explore project ' + project.name}
-            onClick={event => { setOpener(event.currentTarget); openShowcase(project.slug) }}>Explore project</button>
+            onClick={event => { setOpener(event.currentTarget); openShowcase(project.slug) }}><PanelTopOpen size={17} aria-hidden="true"/> Explore project</button>
         </div>
       </article>)}
     </div>

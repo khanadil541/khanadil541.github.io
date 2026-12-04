@@ -2,11 +2,7 @@
 
 import { useState } from 'react'
 
-const ranges = [
-  { label: 'Before optimization', min: 60, max: 204 },
-  { label: 'After optimization', min: 5, max: 93 },
-  { label: 'Complete-event fast path', min: 5, max: 7 },
-]
+import { latencyRanges as ranges } from '@/content/profile-latency'
 
 export function LatencyChart() {
   const [fastOnly, setFastOnly] = useState(false)

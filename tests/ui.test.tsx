@@ -22,13 +22,17 @@ test('the initial work grid exposes its filter state and exposes a dialog trigge
   assert.match(markup, /aria-pressed="true">All/)
   assert.equal((markup.match(/aria-haspopup="dialog"/g) ?? []).length, 9)
   assert.match(markup, /data-project-trigger="agentic-commerce-assistant"/)
+  const artwork = [...markup.matchAll(/class="project-art scene-([\w-]+)"/g)].map(match => match[1])
+  assert.equal(new Set(artwork).size, 9)
+  assert.ok(markup.indexOf('Visual Marketing Automation Builder') < markup.indexOf('Agentic Commerce Assistant'))
+  assert.ok(projectPreviews.every(project => !markup.includes(project.contribution)))
 })
 
 test('the showcase keeps the full case study link and omits unavailable preview actions', async () => {
   const { ProjectShowcaseModal } = await import('../src/features/showcase/modal')
   const project = projectPreviews.find(item => item.slug === 'frontend-modernization')
   assert.ok(project)
-  const markup = renderToStaticMarkup(<ProjectShowcaseModal project={project} close={() => {}} opener={null}/>)
+  const markup = renderToStaticMarkup(<ProjectShowcaseModal project={{ ...project, preview: undefined }} close={() => {}} opener={null}/>)
   assert.match(markup, /<dialog/)
   assert.match(markup, /href="\/work\/frontend-modernization"/)
   assert.match(markup, /Read Full Case Study/)

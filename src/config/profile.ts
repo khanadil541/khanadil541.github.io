@@ -5,11 +5,6 @@ export function siteAddress(path: string) {
   return new URL(path.replace(/^\//, ''), siteUrl).href
 }
 
-const resumePath = process.env.RESUME_PATH
-const resume = resumePath?.startsWith('/') && !resumePath.startsWith('//')
-  ? siteUrl.pathname.slice(0, -1) + resumePath
-  : resumePath || undefined
-
 export const profile = {
   name: 'Adil Khan',
   initials: 'AK',
@@ -20,7 +15,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/khan-adil/',
   github: 'https://github.com/khanadil541',
   availability: 'Open to new opportunities',
-  resume,
+  resume: 'https://drive.google.com/uc?export=download&id=1cHTr1PwYOvLamIEBKIJ8rBR9OX_E0Us2',
   description: 'Senior Full-Stack Engineer with 7+ years of experience in product engineering, scalable software systems, frontend architecture, backend services, and applied AI.',
 }
 

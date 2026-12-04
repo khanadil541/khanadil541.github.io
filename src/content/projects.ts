@@ -18,35 +18,6 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: 'agentic-commerce-assistant', name: 'Agentic Commerce Assistant', category: 'Full Stack / Applied AI', tags: ['Full Stack', 'Frontend', 'Applied AI'],
-    summary: 'A streaming shopping assistant for product discovery and commerce interactions on Shopify.',
-    contribution: 'Owned frontend architecture, streamed chat, interactive product cards, request lifecycle, and API and Shopify integrations.',
-    technologies: ['React', 'Python', 'LangGraph', 'FastAPI', 'Qwen', 'Milvus', 'Shopify APIs', 'MCP'],
-    impact: '1M+ products supported by the team’s retrieval catalog.',
-    sections: [
-      { title: 'Business problem', body: 'A conversation must surface actionable products while it is still in progress. The interface has to reconcile streamed text, structured product results and new user actions arriving in the same session.' },
-      { title: 'Engineering decisions', body: 'The frontend renders streamed responses and uses dedicated product cards for commerce interactions. Request cancellation and response ownership help prevent an earlier request from overwriting the visible state after the shopper moves on.' },
-      { title: 'Architecture and ownership', body: 'The React experience exchanges requests and streamed events with the assistant API. Retrieval, data synchronization and RAG were broader team contributions. The diagram shows the interaction boundary from the UI’s perspective.' },
-      { title: 'Trade-offs', body: 'Streaming makes partial results available earlier. It also creates more states to manage, including an interrupted stream, an incomplete product response and an error after content is already visible.' },
-    ],
-    diagram: { steps: [{ label: 'Shopper', detail: 'Starts a product discovery conversation.' }, { label: 'React storefront', detail: 'Owns the request lifecycle and renders partial messages and product cards.' }, { label: 'Assistant API', detail: 'Streams assistant output back to the storefront.' }], flows: ['Input', 'Stream request'] },
-    unpublished: { reliability: '' },
-  },
-  {
-    slug: 'customer-profile-pipeline', name: 'Customer Profile Processing Pipeline', category: 'Backend / Performance Engineering', tags: ['Backend', 'Distributed Systems'],
-    summary: 'A faster Redis-backed path for generating customer profiles from incoming events.',
-    contribution: 'Optimized database access and introduced a fast path for events that already include the required data.',
-    technologies: ['Python', 'Redis'],
-    impact: '60–204 ms before, 5–93 ms after. Complete events use a 5–7 ms fast path with zero database queries.',
-    sections: [
-      { title: 'Business problem', body: 'Profile generation paid a database access cost even when incoming events already contained the information required by the processor.' },
-      { title: 'Request and data flow', body: 'The processor checks whether the event supplies the required inputs. Complete events can generate the profile directly. Events with missing inputs still use the enrichment path.' },
-      { title: 'Engineering trade-offs', body: 'A fast path saves I/O, while correctness depends on the definition of a complete event. Keeping the fallback makes the optimization available to eligible events and preserves support for partial events.' },
-      { title: 'Lessons learned', body: 'Measure the fallback and fast path independently. The 5–7 ms figure describes complete events and the 5–93 ms range describes the optimized execution overall.' },
-    ],
-    unpublished: { architecture: '' },
-  },
-  {
     slug: 'visual-marketing-automation-builder', name: 'Visual Marketing Automation Builder', category: 'Frontend Architecture / Product Engineering', tags: ['Frontend'],
     summary: 'A graph-based interface for configuring triggers, actions and channels in marketing workflows.',
     contribution: 'Built configurable workflow nodes, reusable components, frontend state and backend API integrations.',
@@ -56,20 +27,6 @@ export const projects: Project[] = [
       { title: 'Technology selection', body: 'RappidJS provides the graph interaction layer. React covers the surrounding product interface and reusable controls, Redux manages shared application state and REST APIs connect the builder with backend capabilities.' },
       { title: 'Engineering trade-offs', body: 'Reusable node and configuration components make adding workflow capabilities more manageable. Channel-specific fields still need room to express their own rules and behavior.' },
     ], unpublished: { architecture: '', results: '' },
-  },
-  {
-    slug: 'truecaller-campaign-engine', name: 'Truecaller Campaign Engine', category: 'Full Stack / Distributed Systems', tags: ['Full Stack', 'Backend', 'Distributed Systems'],
-    summary: 'Bulk and event-triggered Truecaller campaigns with scheduled SMS fallback.',
-    contribution: 'Implemented campaign management and asynchronous processing, including persistent scheduled jobs and deduplication.',
-    technologies: ['Python', 'React', 'gRPC', 'Redis', 'APScheduler'],
-    sections: [
-      { title: 'Business problem', body: 'Campaigns needed to support bulk and event-triggered sends while retaining the ability to schedule an SMS fallback.' },
-      { title: 'High-level architecture', body: 'APScheduler uses RedisJobStore for persistent scheduled jobs. The provider request carries Truecaller’s deduplicate_id, which allows Truecaller to detect duplicates on its side.' },
-      { title: 'Reliability and failure considerations', body: 'After a successful provider response, the application uses Redis SETNX to record the campaign, sender and recipient combination under a 24-hour deduplication rule. This record handles repeats within the application. A gap remains between provider success and recording it in Redis. Concurrent sends and ambiguous provider responses require reasoning about both deduplication layers.' },
-      { title: 'Engineering trade-offs', body: 'Writing the application marker after success avoids recording a known failure as delivered. Provider-side deduplication addresses a different boundary when a request is repeated before the application can record success.' },
-    ],
-    diagram: { steps: [{label:'Campaign',detail:'Bulk or event-triggered messaging.'},{label:'Truecaller',detail:'Processes requests carrying deduplicate_id.'},{label:'Application',detail:'Receives the successful provider response and records it in Redis.'},{label:'Redis marker',detail:'SETNX stores the application deduplication marker.'}], flows:['Send request','Success response','Set marker'] },
-    unpublished: { results: '' },
   },
   {
     slug: 'beam-notification-service', name: 'Beam — Multichannel Notification Service', category: 'Backend / Microservices', tags: ['Backend'],
@@ -94,6 +51,49 @@ export const projects: Project[] = [
     ],
     diagram: { steps:[{label:'Shopify webhook',detail:'Delivers checkout and commerce events.'},{label:'Pub/Sub',detail:'Provides the asynchronous producer-consumer boundary.'},{label:'Python consumer',detail:'Processes events downstream.'}], flows:['Publish event','Consume event'] },
     unpublished: { reliability: '', results: '' },
+  },
+  {
+    slug: 'customer-profile-pipeline', name: 'Customer Profile Processing Pipeline', category: 'Backend / Performance Engineering', tags: ['Backend', 'Distributed Systems'],
+    summary: 'A faster Redis-backed path for generating customer profiles from incoming events.',
+    contribution: 'Optimized database access and introduced a fast path for events that already include the required data.',
+    technologies: ['Python', 'Redis'],
+    impact: '60–204 ms before, 5–93 ms after. Complete events use a 5–7 ms fast path with zero database queries.',
+    sections: [
+      { title: 'Business problem', body: 'Profile generation paid a database access cost even when incoming events already contained the information required by the processor.' },
+      { title: 'Request and data flow', body: 'The processor checks whether the event supplies the required inputs. Complete events can generate the profile directly. Events with missing inputs still use the enrichment path.' },
+      { title: 'Engineering trade-offs', body: 'A fast path saves I/O, while correctness depends on the definition of a complete event. Keeping the fallback makes the optimization available to eligible events and preserves support for partial events.' },
+      { title: 'Lessons learned', body: 'Measure the fallback and fast path independently. The 5–7 ms figure describes complete events and the 5–93 ms range describes the optimized execution overall.' },
+    ],
+    unpublished: { architecture: '' },
+  },
+  {
+    slug: 'agentic-commerce-assistant', name: 'Agentic Commerce Assistant', category: 'Full Stack / Applied AI', tags: ['Full Stack', 'Frontend', 'Applied AI'],
+    summary: 'A streaming shopping assistant for product discovery and commerce interactions on Shopify.',
+    contribution: 'Owned frontend architecture, streamed chat, interactive product cards, request lifecycle, and API and Shopify integrations.',
+    technologies: ['React', 'Python', 'LangGraph', 'FastAPI', 'Qwen', 'Milvus', 'Shopify APIs', 'MCP'],
+    impact: '1M+ products supported by the team’s retrieval catalog.',
+    sections: [
+      { title: 'Business problem', body: 'A conversation must surface actionable products while it is still in progress. The interface has to reconcile streamed text, structured product results and new user actions arriving in the same session.' },
+      { title: 'Engineering decisions', body: 'The frontend renders streamed responses and uses dedicated product cards for commerce interactions. Request cancellation and response ownership help prevent an earlier request from overwriting the visible state after the shopper moves on.' },
+      { title: 'Architecture and ownership', body: 'The React experience exchanges requests and streamed events with the assistant API. Retrieval, data synchronization and RAG were broader team contributions. The diagram shows the interaction boundary from the UI’s perspective.' },
+      { title: 'Trade-offs', body: 'Streaming makes partial results available earlier. It also creates more states to manage, including an interrupted stream, an incomplete product response and an error after content is already visible.' },
+    ],
+    diagram: { steps: [{ label: 'Shopper', detail: 'Starts a product discovery conversation.' }, { label: 'React storefront', detail: 'Owns the request lifecycle and renders partial messages and product cards.' }, { label: 'Assistant API', detail: 'Streams assistant output back to the storefront.' }], flows: ['Input', 'Stream request'] },
+    unpublished: { reliability: '' },
+  },
+  {
+    slug: 'truecaller-campaign-engine', name: 'Truecaller Campaign Engine', category: 'Full Stack / Distributed Systems', tags: ['Full Stack', 'Backend', 'Distributed Systems'],
+    summary: 'Bulk and event-triggered Truecaller campaigns with scheduled SMS fallback.',
+    contribution: 'Implemented campaign management and asynchronous processing, including persistent scheduled jobs and deduplication.',
+    technologies: ['Python', 'React', 'gRPC', 'Redis', 'APScheduler'],
+    sections: [
+      { title: 'Business problem', body: 'Campaigns needed to support bulk and event-triggered sends while retaining the ability to schedule an SMS fallback.' },
+      { title: 'High-level architecture', body: 'APScheduler uses RedisJobStore for persistent scheduled jobs. The provider request carries Truecaller’s deduplicate_id, which allows Truecaller to detect duplicates on its side.' },
+      { title: 'Reliability and failure considerations', body: 'After a successful provider response, the application uses Redis SETNX to record the campaign, sender and recipient combination under a 24-hour deduplication rule. This record handles repeats within the application. A gap remains between provider success and recording it in Redis. Concurrent sends and ambiguous provider responses require reasoning about both deduplication layers.' },
+      { title: 'Engineering trade-offs', body: 'Writing the application marker after success avoids recording a known failure as delivered. Provider-side deduplication addresses a different boundary when a request is repeated before the application can record success.' },
+    ],
+    diagram: { steps: [{label:'Campaign',detail:'Bulk or event-triggered messaging.'},{label:'Truecaller',detail:'Processes requests carrying deduplicate_id.'},{label:'Application',detail:'Receives the successful provider response and records it in Redis.'},{label:'Redis marker',detail:'SETNX stores the application deduplication marker.'}], flows:['Send request','Success response','Set marker'] },
+    unpublished: { results: '' },
   },
   {
     slug: 'embeddable-website-tracking-sdk', name: 'Embeddable Website Tracking SDK', category: 'JavaScript / Browser Engineering', tags: ['Frontend'],
@@ -139,6 +139,6 @@ export type ProjectPreview = Pick<Project, 'slug' | 'name' | 'category' | 'tags'
 
 export const projectPreviews: ProjectPreview[] = projects.map(({ slug, name, category, tags, summary, contribution, technologies, impact, sections }) => ({
   slug, name, category, tags, summary, contribution, technologies, impact,
-  highlights: sections.filter(section => ['Business problem', 'Engineering decisions', 'Technical challenges', 'High-level architecture', 'Architecture and ownership', 'Request and data flow', 'Technology selection'].includes(section.title)),
+  highlights: sections.filter(section => ['Business problem', 'Engineering decisions', 'Technical challenges', 'High-level architecture', 'Architecture and ownership', 'Request and data flow', 'Technology selection', 'Engineering trade-offs', 'Trade-offs', 'Trade-offs and possible improvements', 'Reliability and failure considerations'].includes(section.title)),
   ...showcases[slug],
 }))

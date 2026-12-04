@@ -4,7 +4,7 @@ import { Component, lazy, Suspense, useLayoutEffect, useRef, type CSSProperties,
 import Link from 'next/link'
 import { X } from 'lucide-react'
 import { motion, useReducedMotion } from 'framer-motion'
-import { ProjectArtwork } from '@/components/artwork'
+import { ProjectArtwork } from '@/components/project-artwork'
 import type { ProjectPreview } from '@/content/projects'
 
 const Preview = lazy(() => import('./previews'))

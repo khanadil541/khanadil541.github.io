@@ -38,4 +38,9 @@ export const showcases: Partial<Record<string, Showcase>> = {
     { label: 'Account linking', detail: 'The verified identity can be connected to the appropriate customer records.' },
     { label: 'Connected application', detail: 'The linked identity supports authentication across the participating applications.' },
   ] } },
+  'frontend-modernization': { accent: '#a5d1ff', preview: { kind: 'flow', title: 'Incremental migration', steps: [
+    { label: 'Existing AngularJS surface', detail: 'Keep existing workflows available while migration work progresses.' },
+    { label: 'React and Redux surface', detail: 'Introduce reusable React components and migrate individual areas incrementally.' },
+    { label: 'REST integrations', detail: 'Connect the newer surfaces to product capabilities through REST integrations.' },
+  ] } },
 }
