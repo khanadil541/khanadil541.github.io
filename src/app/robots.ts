@@ -1,6 +1,8 @@
 import type { MetadataRoute } from 'next'
-import { siteUrl } from '@/config/profile'
+import { siteAddress } from '@/config/profile'
+
+export const dynamic = 'force-static'
 
 export default function robots(): MetadataRoute.Robots {
-  return { rules: { userAgent: '*', allow: '/' }, sitemap: new URL('/sitemap.xml', siteUrl).href }
+  return { rules: { userAgent: '*', allow: '/' }, sitemap: siteAddress('/sitemap.xml') }
 }

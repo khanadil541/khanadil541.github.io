@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { siteAddress } from '@/config/profile'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { publishedArticles } from '@/content/articles'
@@ -9,8 +10,8 @@ const description = 'Writing on software engineering and system design.'
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: '/articles' },
-  openGraph: { title, description, url: '/articles', images: ['/opengraph-image'] },
+  alternates: { canonical: siteAddress('/articles/') },
+  openGraph: { title, description, url: siteAddress('/articles/'), images: [siteAddress('/social-card.png')] },
 }
 
 export default function Articles() {

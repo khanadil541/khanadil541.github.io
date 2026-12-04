@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { siteAddress } from '@/config/profile'
 import Link from 'next/link'
 import { Suspense, lazy } from 'react'
 
@@ -8,8 +9,8 @@ const description = 'Interactive simulations for rate limiting and idempotency.'
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: '/lab' },
-  openGraph: { title, description, url: '/lab', images: ['/opengraph-image'] },
+  alternates: { canonical: siteAddress('/lab/') },
+  openGraph: { title, description, url: siteAddress('/lab/'), images: [siteAddress('/social-card.png')] },
 }
 const Demos = lazy(() => import('@/features/lab/demos'))
 

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { siteAddress } from '@/config/profile'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { DiagramLoader } from '@/features/diagram-loader'
@@ -7,6 +8,8 @@ import { LatencyChart } from '@/features/latency-chart'
 
 type Props = { params: Promise<{ slug: string }> }
 
+export const dynamicParams = false
+
 export function generateStaticParams() { return projects.map(({ slug }) => ({ slug })) }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
@@ -14,8 +17,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!project) notFound()
   const path = '/work/' + slug
   return {
-    title: project.name, description: project.summary, alternates: { canonical: path },
-    openGraph: { title: project.name, description: project.summary, url: path, images: ['/opengraph-image'] },
+    title: project.name, description: project.summary, alternates: { canonical: siteAddress(path + '/') },
+    openGraph: { title: project.name, description: project.summary, url: siteAddress(path + '/'), images: [siteAddress('/social-card.png')] },
   }
 }
 

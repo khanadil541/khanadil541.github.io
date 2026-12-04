@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { siteAddress } from '@/config/profile'
 import Link from 'next/link'
 import { Braces, CircuitBoard, CodeXml, Database, Download, FlaskConical, Github, Linkedin, Mail, Network, Users } from 'lucide-react'
 import { HeroGraphic } from '@/components/artwork'
@@ -8,7 +9,7 @@ import { expertise, stack } from '@/config/technologies'
 import { projectPreviews } from '@/content/projects'
 import { ProjectGrid } from '@/features/project-grid'
 
-export const metadata: Metadata = { alternates: { canonical: '/' } }
+export const metadata: Metadata = { alternates: { canonical: siteAddress('/') } }
 const icons = [CodeXml, Braces, Network, Database, CircuitBoard, Users]
 
 export default function Home() {

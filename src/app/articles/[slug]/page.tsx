@@ -1,11 +1,19 @@
 import type { Metadata } from 'next'
+import { siteAddress } from '@/config/profile'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { MDXRemote } from 'next-mdx-remote/rsc'
 import { publishedArticles } from '@/content/articles'
 
 type Props = { params: Promise<{ slug: string }> }
-export function generateStaticParams() { return publishedArticles.map(({ slug }) => ({ slug })) }
+export const dynamicParams = false
+
+export function generateStaticParams() {
+  // Static export requires one concrete parameter. With no articles this path renders a 404.
+  return publishedArticles.length
+    ? publishedArticles.map(({ slug }) => ({ slug }))
+    : [{ slug: '_unpublished' }]
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
@@ -13,8 +21,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!article) notFound()
   const path = '/articles/' + slug
   return {
-    title: article.title, description: article.description, alternates: { canonical: path },
-    openGraph: { type: 'article', title: article.title, description: article.description, url: path, publishedTime: article.publishedOn, images: ['/opengraph-image'] },
+    title: article.title, description: article.description, alternates: { canonical: siteAddress(path + '/') },
+    openGraph: { type: 'article', title: article.title, description: article.description, url: siteAddress(path + '/'), publishedTime: article.publishedOn, images: [siteAddress('/social-card.png')] },
   }
 }
 
